@@ -1,4 +1,5 @@
 import os
+import numpy as np
 import pandas as pd
 from datetime import datetime, timedelta
 import settings
@@ -107,15 +108,22 @@ def run_analysis(start_date, end_date):
     # 3. Рассчитываем общий столбец "Загально"
     pivot['Загально'] = pivot['Жовтий'] + pivot['Червоний']
 
-    # 4. Порядок колонок строго как на скриншоте: Reg_UID | Регіон | Загально | Жовтий | Червоний
-    cols_order = ['Reg_UID', 'Регіон', 'Загально', 'Жовтий', 'Червоний']
-    final_df = pivot[cols_order]
+    # 4. Расчет удельного веса (доли) каждого уровня
+    pivot['Частка Жовтого'] = np.where(
+        pivot['Загально'] > 0, pivot['Жовтий'] / pivot['Загально'], 0)
+    pivot['Частка Червоного'] = np.where(
+        pivot['Загально'] > 0, pivot['Червоний'] / pivot['Загально'], 0)
 
     # 5. Переводим числовые колонки с минутами в формат Excel Time (1 минута = 1 / 1440 суток)
     time_cols = ['Загально', 'Жовтий', 'Червоний']
-    final_df[time_cols] = final_df[time_cols] / 1440
+    pivot[time_cols] = pivot[time_cols] / 1440
 
-    # 6. Сохранение в Excel без индекса Pandas
+    # 6. Порядок колонок
+    cols_order = ['Reg_UID', 'Регіон', 'Загально', 'Жовтий',
+                  'Червоний', 'Частка Жовтого', 'Частка Червоного']
+    final_df = pivot[cols_order]
+  
+    # 7. Сохранение в Excel без индекса Pandas
     with pd.ExcelWriter(settings.OUTPUT_FILE, engine='openpyxl') as writer:
         final_df.to_excel(writer, sheet_name='Отчет по тревогам', index=False)
         ws = writer.sheets['Отчет по тревогам']
@@ -124,6 +132,11 @@ def run_analysis(start_date, end_date):
         for row in ws.iter_rows(min_row=2, min_col=3, max_col=5):
             for cell in row:
                 cell.number_format = '[h]:mm'
+
+        # Процентный формат 0.0% для столбцов F, G (6, 7)
+        for row in ws.iter_rows(min_row=2, min_col=6, max_col=7):
+            for cell in row:
+                cell.number_format = '0.0%'
 
     print(f"✨ Звіт успішно сформовано: {settings.OUTPUT_FILE}")
 
