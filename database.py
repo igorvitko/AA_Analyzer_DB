@@ -16,6 +16,7 @@ def init_db():
             started_at TEXT,
             finished_at TEXT,
             alert_type TEXT,
+            alert_level TEXT,
             location_oblast TEXT,
             location_oblast_uid INTEGER
         )
@@ -39,7 +40,7 @@ def save_alerts_to_db(alerts_list):
     for a in alerts_list:
         alert_id = a.get('id')
         finished_at = a.get('finished_at')
-
+      
         # 1. Сначала проверяем, есть ли уже такая запись в базе
         cursor.execute(
             "SELECT finished_at FROM alerts WHERE id = ?", (alert_id,))
@@ -49,8 +50,8 @@ def save_alerts_to_db(alerts_list):
             # Записи нет — делаем обычную вставку
             cursor.execute('''
                 INSERT INTO alerts 
-                (id, location_uid, location_title, started_at, finished_at, alert_type, location_oblast, location_oblast_uid)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                (id, location_uid, location_title, started_at, finished_at, alert_type, alert_level, location_oblast, location_oblast_uid)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
             ''', (
                 alert_id,
                 a.get('location_uid'),
@@ -58,6 +59,7 @@ def save_alerts_to_db(alerts_list):
                 a.get('started_at'),
                 finished_at,
                 a.get('alert_type'),
+                a.get('alert_level'),
                 a.get('location_oblast'),
                 a.get('location_oblast_uid')
             ))

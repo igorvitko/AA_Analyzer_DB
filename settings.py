@@ -31,7 +31,7 @@ TARGET_LOCATIONS = [36, 44, 68, 31, 81, 39, 90, 98, 104,
 WORK_START = time(9, 0)
 WORK_END = time(17, 30)
 LUNCH_START = time(13, 0)
-LUNCH_END = time(14, 0)
+LUNCH_END = time(13, 0)
 
 # тип тревоги
 ALERT_TYPE = "air_raid"
