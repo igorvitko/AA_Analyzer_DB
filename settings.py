@@ -13,7 +13,8 @@ FETCH_PERIOD = 'month_ago'
 # --- ПУТИ И ФАЙЛЫ ---
 DATA_DIR = "data"  # Папка для хранения db
 REPORTS_DIR = "reports"  # Папка для хранения отчетов
-OUTPUT_FILE = f"{REPORTS_DIR}/air_raid_working_hours.xlsx"
+OUTPUT_FILE = f"{REPORTS_DIR}/air_raid_working_hours_levels.xlsx"
+OUTPUT_FILE_EXT = f"{REPORTS_DIR}/air_raid_working_hours.xlsx"
 DB_PATH = f"{DATA_DIR}/alerts_history.db"
 
 # --- ВРЕМЕННЫЕ ЗОНЫ ---

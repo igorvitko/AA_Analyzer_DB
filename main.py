@@ -1,6 +1,6 @@
 
 from data_fetcher import run_fetcher
-from alert_analyzer import run_analysis
+from alert_analyzer import run_analysis, run_analysis_ext
 from utils import parse_arguments
 
 
@@ -24,6 +24,7 @@ def main():
 
     # 2. Формируємо звіт на даних з бази за період вказаний користовачем, або дефолтно за поточний місяц
     run_analysis(start_date=start_date, end_date=end_date)
+    run_analysis_ext(start_date=start_date, end_date=end_date)
 
     print("-" * 40)
     print("== ПРОЦЕС ЗАВЕРШЕНО ==")
