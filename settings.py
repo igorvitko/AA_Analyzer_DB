@@ -19,7 +19,7 @@ DB_PATH = f"{DATA_DIR}/alerts_history.db"
 
 # --- ВРЕМЕННЫЕ ЗОНЫ ---
 # Смещение времени (например, +3 для Киева, если в API данные в UTC)
-TIME_OFFSET_HOURS = 3
+TIME_OFFSET_HOURS = 2
 
 # --- ПРАВИЛА ВЫБОРКИ ---
 # Список интересующих кодов location_uid
